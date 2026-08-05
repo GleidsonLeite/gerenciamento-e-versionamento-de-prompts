@@ -1,0 +1,58 @@
+cases:
+  - name: feature_pr_complete
+    inputs:
+      changes_summary: "Implementation of OAuth2 authentication system"
+      files_changed: "src/auth/oauth.py, tests/test_oauth.py, docs/auth.md"
+      issue_number: "123"
+      branch_name: "feature/oauth2-auth"
+      breaking_changes: "Yes - change in authentication interface"
+      testing_done: "Unit and integration tests executed successfully"
+    expect_contains:
+      - "OAuth2"
+      - "**Breaking Changes:** Yes - change in authentication interface"
+      - "**Related Issue:** 123"
+      - "**Branch:** feature/oauth2-auth"
+      - "src/auth/oauth.py, tests/test_oauth.py, docs/auth.md"
+      - "Unit and integration tests executed successfully"
+
+  - name: bugfix_pr_minimal
+    inputs:
+      changes_summary: "Fix bug in email validation"
+      files_changed: "utils/validators.py"
+      branch_name: "fix/email-validation"
+      breaking_changes: "No"
+    expect_contains:
+      - "Fix bug in email validation"
+      - "utils/validators.py"
+      - "**Branch:** fix/email-validation"
+      - "**Breaking Changes:** No"
+      - "### Motivation"
+      - "### Changes Made"
+
+  - name: refactor_pr
+    inputs:
+      changes_summary: "Refactor database module for better performance"
+      files_changed: "database/connection.py, database/models.py, database/queries.py"
+      issue_number: "456"
+      branch_name: "refactor/database-optimization"
+      breaking_changes: "No"
+      testing_done: "Benchmark executed - 40% performance improvement"
+    expect_contains:
+      - "Refactor database module for better performance"
+      - "database/connection.py, database/models.py, database/queries.py"
+      - "**Related Issue:** 456"
+      - "**Branch:** refactor/database-optimization"
+      - "Benchmark executed - 40% performance improvement"
+      - "**Breaking Changes:** No"
+
+  - name: docs_pr_simple
+    inputs:
+      changes_summary: "Update API documentation"
+      files_changed: "docs/api.md, README.md"
+      breaking_changes: "No"
+    expect_contains:
+      - "Update API documentation"
+      - "docs/api.md, README.md"
+      - "**Breaking Changes:** No"
+      - "### Summary"
+      - "### Affected Files"

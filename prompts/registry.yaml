@@ -1,0 +1,12 @@
+agents:
+  agent-code-reviewer:
+    description: "Agent specialized in rigorous code review"
+    current_version: "1.0.0"
+    path: "agent-code-reviewer/v1.0.0/prompt.yaml"
+    model: gpt-5-nano
+
+  agent-pull-request-creator:
+    description: "Agent specialized in creating professional and well-documented pull requests"
+    current_version: "1.0.1"
+    path: "agent-pull-request-creator/v1.0.1/prompt.yaml"
+    model: gpt-5-nano
